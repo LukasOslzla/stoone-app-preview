@@ -9,6 +9,8 @@ export type RealpadStatus = {
   lastSync: string;
   /** The latest attempt failed; data on the web may be out of date. */
   failed?: boolean;
+  /** What the last manual sync changed, e.g. "3 byty aktualizovány". */
+  result?: string;
 };
 
 export type Project = {
@@ -67,13 +69,15 @@ export async function getProject(slug: string): Promise<Project | undefined> {
 }
 
 /**
- * Asks Realpad for fresh data. Mock: waits and succeeds; a real call rejects
- * when Realpad cannot be reached.
+ * Manual sync: fetches only the prices and sale statuses of the units, so it
+ * is quick. The full migration (floor plans, documents, new units) runs on
+ * its own schedule. Mock: waits and succeeds; a real call rejects when
+ * Realpad cannot be reached.
  */
 export async function syncRealpad(projectSlug: string): Promise<RealpadStatus> {
   void projectSlug;
   await new Promise((resolve) => setTimeout(resolve, 2000));
-  return { lastSync: "právě teď" };
+  return { lastSync: "právě teď", result: "3 byty aktualizovány" };
 }
 
 /** "1 budova", "2 budovy", "5 budov" */

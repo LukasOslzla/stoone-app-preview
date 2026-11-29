@@ -1115,14 +1115,21 @@ export function Styleguide() {
             source="project/RealpadSync"
             note={
               <>
-                Stav synchronizace v hlavičce projektu. <code>state</code>: ok ·
-                syncing · error. <code>RealpadSync</code> ze stejného souboru
-                přidává chování tlačítka.
+                Stav synchronizace v hlavičce projektu. Tlačítko stahuje jen
+                ceny a stavy bytů; po doběhnutí se ukáže, co se změnilo.{" "}
+                <code>state</code>: ok · syncing · error.{" "}
+                <code>RealpadSync</code> ze stejného souboru přidává chování
+                tlačítka.
               </>
             }
           >
             <Row>
               <RealpadSyncPill state="ok" lastSync="před 5 min" />
+              <RealpadSyncPill
+                state="ok"
+                lastSync="právě teď"
+                result="3 byty aktualizovány"
+              />
               <RealpadSyncPill state="syncing" lastSync="před 5 min" />
               <RealpadSyncPill state="error" lastSync="dnes 8:00" />
             </Row>

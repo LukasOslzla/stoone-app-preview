@@ -8,7 +8,6 @@ import {
   PencilSimpleIcon,
   PlusCircleIcon,
 } from "@phosphor-icons/react";
-import { PageIntro } from "@/components/app/PageIntro";
 import { Banner } from "@/components/ui/Banner";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -27,6 +26,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { formatNumber, plural } from "@/lib/format";
 import type { SitePage, SiteStatus } from "@/lib/pages";
 import { AddPageDialog } from "./AddPageDialog";
+import { ContentHeader, type ContentCounts } from "./ContentHeader";
 import { SiteStatusBar } from "./SiteStatusBar";
 
 type Filter = "all" | SitePage["status"];
@@ -42,6 +42,8 @@ type PagesListProps = {
   /** Address of the content editor of this project. */
   editorHref: string;
   projectSlug: string;
+  /** Numbers on the tabs. */
+  counts: ContentCounts;
 };
 
 /** "Stránky webu": state of the public web and the list of its pages. */
@@ -50,6 +52,7 @@ export function PagesList({
   site,
   editorHref,
   projectSlug,
+  counts,
 }: PagesListProps) {
   const [pages, setPages] = useState(initialPages);
   const [dialog, setDialog] = useState<"add" | "help" | null>(null);
@@ -150,8 +153,9 @@ export function PagesList({
 
   return (
     <div className="flex flex-col gap-6 px-8 pt-7 pb-8">
-      <PageIntro
-        title="Stránky webu"
+      <ContentHeader
+        projectSlug={projectSlug}
+        counts={counts}
         description={`Upravte texty, fotky a nabídku na webu projektu – vše se hned propíše na ${site.domain}.`}
         action={
           <div className="flex items-center gap-2.5">

@@ -386,6 +386,8 @@ export type EditorData = {
   shared: SharedContent;
   /** Images offered when adding a picture to a section. */
   imageLibrary: string[];
+  /** Language versions of the content, e.g. CS and EN. */
+  contentLanguages: { value: string; label: string }[];
 };
 
 export async function getEditorData(
@@ -413,6 +415,10 @@ export async function getEditorData(
     sectionTypes,
     shared: openingHours,
     imageLibrary: libraryImages,
+    contentLanguages: [
+      { value: "cs", label: "CS" },
+      { value: "en", label: "EN" },
+    ],
   };
 }
 

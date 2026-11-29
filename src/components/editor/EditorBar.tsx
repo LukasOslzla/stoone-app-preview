@@ -21,6 +21,11 @@ type EditorBarProps = {
   projectName: string;
   device: PreviewDevice;
   onDeviceChange: (device: PreviewDevice) => void;
+  /** Language version of the content being edited (not of the admin UI). */
+  contentLanguage: string;
+  onContentLanguageChange: (language: string) => void;
+  /** Language versions the web has. */
+  contentLanguages: { value: string; label: string }[];
   status: DraftStatus;
   canUndo: boolean;
   onUndo: () => void;
@@ -44,6 +49,9 @@ export function EditorBar({
   projectName,
   device,
   onDeviceChange,
+  contentLanguage,
+  onContentLanguageChange,
+  contentLanguages,
   status,
   canUndo,
   onUndo,
@@ -60,6 +68,13 @@ export function EditorBar({
           value={target}
           onChange={onTargetChange}
           projectName={projectName}
+        />
+        <SegmentedControl
+          label="Jazyk obsahu"
+          className="max-lg:hidden"
+          value={contentLanguage}
+          onChange={onContentLanguageChange}
+          options={contentLanguages}
         />
         <SegmentedControl
           label="Velikost náhledu"

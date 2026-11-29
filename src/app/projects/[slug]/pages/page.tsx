@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/ui/Skeleton";
 import { PagesList } from "@/components/pages/PagesList";
-import { getSitePages, getSiteStatus } from "@/lib/pages";
+import { notFound } from "next/navigation";
+import { getContentCounts } from "@/lib/content-counts";
+import { getSiteStatus } from "@/lib/pages";
+import { getProject } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,8 +22,10 @@ export default function PagesRoute({ params }: Props) {
 
 async function Content({ params }: Props) {
   const { slug } = await params;
-  const [pages, site] = await Promise.all([
-    getSitePages(slug),
+  const project = await getProject(slug);
+  if (!project) notFound();
+  const [{ counts, pages }, site] = await Promise.all([
+    getContentCounts(slug, project.name),
     getSiteStatus(slug),
   ]);
 
@@ -30,6 +35,7 @@ async function Content({ params }: Props) {
       site={site}
       editorHref={`/projects/${slug}/editor`}
       projectSlug={slug}
+      counts={counts}
     />
   );
 }

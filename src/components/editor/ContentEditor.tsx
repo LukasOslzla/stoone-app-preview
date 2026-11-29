@@ -40,18 +40,29 @@ const HERO_IMAGE = "/images/site/site-1.jpg";
  * change it in the left panel and watch the preview on the right. Changes
  * stay a draft until "Zveřejnit změny".
  *
- * `?page=<page id>` opens a page directly (used by "Stránky webu").
+ * `?page=<page id>` opens a page directly, `?part=header|footer|<shared id>`
+ * one of the shared parts (both used by the lists of "Editor obsahu").
  */
 export function ContentEditor({ projectSlug, data }: ContentEditorProps) {
   const { domain, pages, sectionTypes, shared } = data;
-  const requestedPage = useSearchParams().get("page");
+  const search = useSearchParams();
+  const requestedPage = search.get("page");
+  const requestedPart = search.get("part");
 
-  const [target, setTarget] = useState(() =>
-    pages.some((page) => page.id === requestedPage)
-      ? `page:${requestedPage}`
-      : "header",
-  );
+  const [target, setTarget] = useState(() => {
+    if (pages.some((page) => page.id === requestedPage)) {
+      return `page:${requestedPage}`;
+    }
+    // `?part=` opens the header, the footer or shared content.
+    return requestedPart === "footer" || requestedPart === shared.id
+      ? requestedPart
+      : "header";
+  });
   const [device, setDevice] = useState<PreviewDevice>("desktop");
+  // Which language version is edited. Mock: both versions share one draft.
+  const [contentLanguage, setContentLanguage] = useState(
+    data.contentLanguages[0].value,
+  );
   const [menuItem, setMenuItem] = useState<string | null>("pricing");
   const [editingSection, setEditingSection] = useState<string | null>(null);
   const [insertAt, setInsertAt] = useState<number | null>(null);
@@ -358,6 +369,8 @@ export function ContentEditor({ projectSlug, data }: ContentEditorProps) {
       : []),
   ];
 
+  const foreign = contentLanguage !== data.contentLanguages[0].value;
+
   return (
     <div className="-mb-28 flex h-[calc(100dvh-85px)] flex-col">
       <EditorBar
@@ -367,6 +380,9 @@ export function ContentEditor({ projectSlug, data }: ContentEditorProps) {
         projectName={data.projectName}
         device={device}
         onDeviceChange={setDevice}
+        contentLanguage={contentLanguage}
+        onContentLanguageChange={setContentLanguage}
+        contentLanguages={data.contentLanguages}
         status={status}
         canUndo={canUndo}
         onUndo={undo}
@@ -382,8 +398,16 @@ export function ContentEditor({ projectSlug, data }: ContentEditorProps) {
       <div className="flex min-h-0 flex-1 overflow-x-auto">
         {panel}
         <SitePreview
-          url={preview.url}
-          hint={preview.hint}
+          url={
+            foreign
+              ? `${preview.url.replace(/\/cs(?=\/|$)/, "")} · verze ${contentLanguage.toUpperCase()}`
+              : preview.url
+          }
+          hint={
+            foreign
+              ? "Tahle jazyková verze zatím ukazuje český obsah"
+              : preview.hint
+          }
           device={device}
           image={preview.image}
           highlights={highlights}

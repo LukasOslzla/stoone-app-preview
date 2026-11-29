@@ -11,6 +11,8 @@ type RealpadSyncPillProps = {
   state: RealpadSyncState;
   /** Time of the last successful sync, e.g. "před 5 min". */
   lastSync: string;
+  /** What the last manual sync changed; shown after the time. */
+  result?: string;
   onSync?: () => void;
   className?: string;
 };
@@ -23,11 +25,16 @@ type RealpadSyncPillProps = {
 export function RealpadSyncPill({
   state,
   lastSync,
+  result,
   onSync,
   className,
 }: RealpadSyncPillProps) {
   const error = state === "error";
   const syncing = state === "syncing";
+  // The button only refreshes prices and statuses, so it says so.
+  const syncLabel = error
+    ? "Zkusit znovu stáhnout ceny a stavy bytů"
+    : "Stáhnout z Realpadu aktuální ceny a stavy bytů";
 
   return (
     <div
@@ -61,17 +68,16 @@ export function RealpadSyncPill({
           : error
             ? `naposledy ${lastSync}`
             : lastSync}
+        {state === "ok" && result && (
+          <span className="text-green"> · {result}</span>
+        )}
       </span>
       <button
         type="button"
         onClick={onSync}
         disabled={syncing}
-        aria-label={
-          error ? "Zkusit synchronizaci znovu" : "Synchronizovat s Realpadem"
-        }
-        title={
-          error ? "Zkusit synchronizaci znovu" : "Synchronizovat s Realpadem"
-        }
+        aria-label={syncLabel}
+        title={syncLabel}
         className={cn(
           "flex size-7 shrink-0 items-center justify-center rounded-full border border-line-soft transition-colors enabled:hover:bg-tint/5 focus-visible:outline-[1.5px] focus-visible:outline-beige",
           error
@@ -113,6 +119,7 @@ export function RealpadSync({ projectSlug, initial }: RealpadSyncProps) {
     <RealpadSyncPill
       state={syncing ? "syncing" : status.failed ? "error" : "ok"}
       lastSync={status.lastSync}
+      result={status.result}
       onSync={sync}
       className="max-lg:hidden"
     />

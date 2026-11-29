@@ -15,7 +15,7 @@
 | Byty – seznam | `/projects/momentum/units` |
 | Byty – přidat ručně, nahrát z Excelu | `/projects/momentum/units/new`, `/projects/momentum/units/import` |
 | Sektory – seznam, detail (základní údaje, domy na obrázku), nový sektor | `/projects/brique/sectors`, `/projects/brique/sectors/sektor-6`, `/projects/brique/sectors/sektor-6/houses`, `/projects/brique/sectors/new` |
-| Stránky webu („Editor obsahu“ v menu) | `/projects/momentum/pages` |
+| Editor obsahu – přehledy (Stránky, Kolekce, Sdílené části) | `/projects/momentum/pages`, `…/pages/collections`, `…/pages/shared` |
 | Nastavení webu (vyhledávače a sdílení, stránka 404) | `/projects/momentum/settings`, `/projects/momentum/settings/not-found` |
 | Editor obsahu (hlavička, sekce stránek, galerie sekcí, sdílený obsah, odpověď AI) | `/projects/momentum/editor`, stránka přímo: `/projects/momentum/editor?page=%2Fcs` |
 | Styleguide pro vývojáře (tokeny a živé ukázky komponent) | `/styleguide` |
