@@ -34,7 +34,7 @@
 
 ## Kde co je
 
-- `src/components/ui` – obecné stavební prvky: tlačítko, karta, formulářová pole (`form/`), `DataTable`, `Chip`, `SearchInput`, `Pagination`, `TabNav`, `Breadcrumb`, `Modal`, `DropdownMenu` (nabídky v hlavičce, menu a AI liště), `ChoiceCard`, `Checkbox`, `Stepper`, `Dropzone`, `FileRows`, `SegmentedControl`, štítky stavů.
+- `src/components/ui` – obecné stavební prvky: tlačítko, karta, formulářová pole (`form/`), `DataTable`, `Chip`, `SearchInput`, `Pagination`, `TabNav`, `Breadcrumb`, `Modal`, `DropdownMenu` (nabídky v hlavičce, menu a AI liště), `ChoiceCard`, `OptionCard`, `PriceSummary`, `Timeline`, `Checkbox`, `Stepper`, `Dropzone`, `FileRows`, `SegmentedControl`, štítky stavů.
 - `src/components/app` – kostra aplikace: `AppShell`, postranní menu (`sidebar/`), hlavičky stránek (`PageHeader`, `PageIntro`, `FlowHeader`), AI lišta.
 - `src/components/detail` – rámec detailové stránky se záložkami (`DetailScaffold`).
 - `src/components/plan` – označování oblastí na obrázku (`PlanAreaEditor`, `PlanChecklist`).
