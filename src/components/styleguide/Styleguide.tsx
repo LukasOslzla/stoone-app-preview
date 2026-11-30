@@ -1266,7 +1266,11 @@ export function Styleguide() {
                 { title: "Zadání", duration: "1 týden" },
                 { title: "Design", duration: "3–4 týdny" },
                 { title: "Vývoj", duration: "4–6 týdnů" },
-                { title: "Spuštění", duration: "1 týden", note: "Testy a obsah" },
+                {
+                  title: "Spuštění",
+                  duration: "1 týden",
+                  note: "Testy a obsah",
+                },
               ]}
             />
           </Demo>
