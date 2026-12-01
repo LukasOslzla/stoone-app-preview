@@ -10,8 +10,8 @@ type FormDialogProps = {
   onClose: () => void;
   title: string;
   description?: string;
-  /** `md` = 640px, `sm` = 480px. */
-  size?: "md" | "sm";
+  /** `lg` = 760px, `md` = 640px, `sm` = 480px. */
+  size?: "lg" | "md" | "sm";
   /**
    * Runs on submit; the buttons are locked while it is pending. Return `false`
    * (e.g. after a validation error) to keep the dialog open.
@@ -68,7 +68,8 @@ export function FormDialog({
         >
           {children}
         </fieldset>
-        <div className="flex flex-wrap justify-end gap-2.5 pt-1">
+        {/* Tlačítka přilepená ke spodku dialogu, i když se formulář posouvá. */}
+        <div className="sticky -bottom-5 -mx-5 -mb-5 flex flex-wrap justify-end gap-2.5 border-t border-line-soft bg-popover px-5 py-4 sm:-bottom-7 sm:-mx-7 sm:-mb-7 sm:px-7">
           <Button
             variant="outline"
             size="md"
