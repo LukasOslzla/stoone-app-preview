@@ -50,6 +50,7 @@ import {
 import { DeltaBadge } from "@/components/ui/DeltaBadge";
 import { DetailRows } from "@/components/ui/DetailRows";
 import { DotPill } from "@/components/ui/DotPill";
+import { DateRangePicker, type DateRange } from "@/components/ui/DateRangePicker";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import { FormDialog } from "@/components/ui/FormDialog";
 import { Disclosure } from "@/components/ui/Disclosure";
@@ -234,6 +235,11 @@ export function Styleguide() {
   ]);
   const [files, setFiles] = useState<string | null>(null);
   const [demoRange, setDemoRange] = useState("30d");
+  const [demoPeriod, setDemoPeriod] = useState<DateRange>({
+    from: "2026-12-07",
+    to: "2027-01-22",
+  });
+  const [demoWeeks, setDemoWeeks] = useState<DateRange>({ from: null, to: null });
   const [saleStatus, setSaleStatus] = useState("sale");
   const [substep, setSubstep] = useState("3");
   const [tableState, setTableState] = useState<"data" | "loading" | "empty">(
@@ -1315,8 +1321,9 @@ export function Styleguide() {
             note={
               <>
                 Postavené na nativním <code>&lt;dialog&gt;</code>: zachytí fokus
-                a zavřou se klávesou Esc. <code>size</code>: md (640 px) · sm
-                (480 px).
+                a zavřou se klávesou Esc. Nikdy nejsou vyšší než okno, obsah se
+                posouvá a tlačítka FormDialogu zůstanou dole. <code>size</code>:
+                lg (760 px) · md (640 px) · sm (480 px).
               </>
             }
           >
@@ -1519,6 +1526,38 @@ export function Styleguide() {
               />
               <RangeSelect />
             </Row>
+          </Demo>
+
+          <Demo
+            name="DateRangePicker"
+            source="ui/DateRangePicker, lib/weeks"
+            note={
+              <>
+                Výběr období od–do (Pencil, Sekce 15): rychlý výběr, dva měsíce
+                vedle sebe, české svátky a délka v pracovních dnech. Okno je v
+                top-layer (popover API), takže ho neořízne dialog; na telefonu
+                se otevře jako spodní panel. <code>unit</code>: day · week (celé
+                týdny po–pá pro plánování). <code>today</code> předává server,
+                v ukázce je pevně 1. 12. 2026.
+              </>
+            }
+          >
+            <div className="flex w-full flex-col gap-5">
+              <DateRangePicker
+                label="Období projektu"
+                today="2026-12-01"
+                value={demoPeriod}
+                onChange={setDemoPeriod}
+              />
+              <DateRangePicker
+                label="Týdny úkolu"
+                unit="week"
+                today="2026-12-01"
+                placeholder="Nenaplánováno"
+                value={demoWeeks}
+                onChange={setDemoWeeks}
+              />
+            </div>
           </Demo>
 
           <Demo
