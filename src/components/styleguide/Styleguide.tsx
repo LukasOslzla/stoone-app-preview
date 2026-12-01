@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   BuildingsIcon,
+  CubeIcon,
   DownloadSimpleIcon,
   FileCsvIcon,
   InfoIcon,
@@ -12,6 +13,7 @@ import {
   PencilSimpleIcon,
   PlusCircleIcon,
   SquaresFourIcon,
+  StackIcon,
   SunIcon,
   TrashIcon,
   WarningCircleIcon,
@@ -60,8 +62,10 @@ import { InfoStrip } from "@/components/ui/InfoStrip";
 import { LogoTile } from "@/components/ui/LogoTile";
 import { Modal } from "@/components/ui/Modal";
 import { NumberedSteps } from "@/components/ui/NumberedSteps";
+import { OptionCard } from "@/components/ui/OptionCard";
 import { Pagination } from "@/components/ui/Pagination";
 import { PillSteps } from "@/components/ui/PillSteps";
+import { PriceSummary } from "@/components/ui/PriceSummary";
 import { ProgressTicks } from "@/components/ui/ProgressTicks";
 import { PrevNext } from "@/components/ui/PrevNext";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -77,6 +81,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { Switch } from "@/components/ui/Switch";
 import { SwitchRow } from "@/components/ui/SwitchRow";
 import { TabNav } from "@/components/ui/TabNav";
+import { Timeline } from "@/components/ui/Timeline";
 import { PasswordField, TextField } from "@/components/ui/TextField";
 import { SelectInput, TextArea, TextInput } from "@/components/ui/form/Field";
 import { TagsInput } from "@/components/ui/form/TagsInput";
@@ -242,6 +247,7 @@ export function Styleguide() {
   const [demoWeeks, setDemoWeeks] = useState<DateRange>({ from: null, to: null });
   const [saleStatus, setSaleStatus] = useState("sale");
   const [substep, setSubstep] = useState("3");
+  const [selector, setSelector] = useState("3d");
   const [tableState, setTableState] = useState<"data" | "loading" | "empty">(
     "data",
   );
@@ -1000,6 +1006,40 @@ export function Styleguide() {
           </Demo>
 
           <Demo
+            name="OptionCard"
+            source="ui/OptionCard"
+            note={
+              <>
+                Velká odpověď v průvodci s jednou otázkou na obrazovku
+                (interaktivní nabídka). Vypadá jako <code>ChoiceCard</code>,
+                přepíná se jako <code>CheckCard</code>; <code>media</code> je
+                ikona, logo nebo malá ilustrace. type: radio · checkbox.
+              </>
+            }
+          >
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <OptionCard
+                type="radio"
+                name="sg-selector"
+                title="2D bokorys"
+                description="Klikatelný bokorys budovy, výběr podlaží a jednotky."
+                media={<StackIcon weight="fill" />}
+                checked={selector === "2d"}
+                onChange={() => setSelector("2d")}
+              />
+              <OptionCard
+                type="radio"
+                name="sg-selector"
+                title="Otočný 3D model"
+                description="Budova otočná z více úhlů."
+                media={<CubeIcon weight="fill" />}
+                checked={selector === "3d"}
+                onChange={() => setSelector("3d")}
+              />
+            </div>
+          </Demo>
+
+          <Demo
             name="SortableList"
             source="ui/SortableList"
             note="Seznam řazený přetažením nebo šipkami na úchytu; volitelně oddělovač „vložit sem“ mezi řádky."
@@ -1192,6 +1232,53 @@ export function Styleguide() {
                 minWidth={420}
               />
             </Card>
+          </Demo>
+
+          <Demo
+            name="PriceSummary"
+            source="ui/PriceSummary"
+            note={
+              <>
+                Hlavní čísla nabídky v kartě: jedna částka s{" "}
+                <code>primary</code>, ostatní menší. Hodnoty se předávají už
+                naformátované, takže zvládne i rozmezí od–do.
+              </>
+            }
+          >
+            <PriceSummary
+              items={[
+                {
+                  label: "Jednorázově, bez DPH",
+                  value: "752 000 – 921 000 Kč",
+                  note: "Indikativní cena podle vašich odpovědí",
+                  primary: true,
+                },
+                {
+                  label: "Provoz měsíčně",
+                  value: "12 000 Kč",
+                  note: "Hosting, licence a SLA",
+                },
+              ]}
+            />
+          </Demo>
+
+          <Demo
+            name="Timeline"
+            source="ui/Timeline"
+            note="Fáze projektu za sebou, každá s dobou trvání. Na širší obrazovce řada, na telefonu sloupec."
+          >
+            <Timeline
+              phases={[
+                { title: "Zadání", duration: "1 týden" },
+                { title: "Design", duration: "3–4 týdny" },
+                { title: "Vývoj", duration: "4–6 týdnů" },
+                {
+                  title: "Spuštění",
+                  duration: "1 týden",
+                  note: "Testy a obsah",
+                },
+              ]}
+            />
           </Demo>
         </Chapter>
 
